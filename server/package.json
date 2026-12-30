@@ -1,0 +1,19 @@
+{
+  "name": "server-a2a",
+  "version": "1.0.0",
+  "description": "A2A protocol agents for trip planning",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n search,budget,itinerary,orchestrator -c green,yellow,blue,cyan \"node agent-search.js\" \"node agent-budget.js\" \"node agent-itinerary.js\" \"node orchestrator.js\""
+  },
+  "dependencies": {
+    "@langchain/core": "^1.2.3",
+    "@langchain/groq": "^1.3.1",
+    "@langchain/mcp-adapters": "^1.1.3",
+    "concurrently": "^9.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.2",
+    "langchain": "^1.2.16"
+  }
+}

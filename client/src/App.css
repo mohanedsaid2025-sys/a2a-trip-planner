@@ -1,0 +1,667 @@
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+/* Header and form */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.topTitle {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.topIntro {
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.field--wide,
+.actions {
+  grid-column: 1 / -1;
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.input:disabled {
+  opacity: 0.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mainButton,
+.quietButton {
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.mainButton {
+  background: var(--teal);
+  color: #fff;
+}
+
+.mainButton:hover:not(:disabled) {
+  background: var(--teal-dark);
+}
+
+.quietButton {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--teal-dark);
+}
+
+.quietButton:hover:not(:disabled) {
+  background: var(--mist);
+}
+
+.mainButton:disabled,
+.quietButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Progress */
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  color: var(--muted);
+}
+
+.stepMark {
+  height: 6px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.stepMark::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--teal);
+  transition: width 0.4s ease;
+}
+
+.step--working .stepMark::after {
+  width: 45%;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.step--completed .stepMark::after {
+  width: 100%;
+}
+
+.step--working .stepName,
+.step--completed .stepName {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.stepStatus {
+  font-size: 0.875rem;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Error */
+
+.error {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: var(--alert);
+  color: var(--alert-ink);
+  border-radius: 16px;
+}
+
+.error h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.error .mainButton {
+  margin-top: 8px;
+}
+
+/* Result */
+
+.result {
+  margin-top: 40px;
+}
+
+.resultTitle {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-top: 24px;
+  outline: none;
+}
+
+.resultIntro {
+  margin-top: 8px;
+  max-width: 64ch;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.notice {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: var(--mist);
+  border-radius: 8px;
+}
+
+.warning {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--alert);
+  color: var(--alert-ink);
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.warning h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.warning a {
+  display: inline-block;
+  margin-top: 6px;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.notice--guide {
+  background: var(--sand);
+  color: var(--sand-ink);
+}
+
+.days {
+  margin-top: 24px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.dayNav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+  padding: 8px 20px 0;
+  overflow-x: auto;
+  background: var(--mist);
+  border-radius: 16px 16px 0 0;
+}
+
+.dayButton {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--teal-dark);
+  border: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.dayButton[aria-current] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dayButton:focus-visible {
+  outline-offset: -3px;
+}
+
+.dayPlan {
+  padding: 28px 28px 8px;
+  animation: appear 0.25s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.dayTitle {
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* The day's route: a line through its places, in the order they are visited. */
+
+.places {
+  list-style: none;
+}
+
+.place {
+  position: relative;
+  padding-inline-start: 32px;
+  padding-bottom: 40px;
+}
+
+.place::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 6px;
+  top: 8px;
+  bottom: -8px;
+  width: 2px;
+  background: var(--line);
+}
+
+.place:last-child::before {
+  display: none;
+}
+
+.place::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--teal);
+}
+
+.placeTime {
+  font-size: 0.9rem;
+  color: var(--teal);
+}
+
+.placeName {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.placeText {
+  margin-top: 6px;
+  max-width: 64ch;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin-top: 14px;
+}
+
+.fact dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.fact dd {
+  font-weight: 500;
+}
+
+.placeTip {
+  margin-top: 14px;
+  padding: 10px 14px;
+  max-width: 64ch;
+  background: var(--sand);
+  color: var(--sand-ink);
+  border-radius: 8px;
+}
+
+.placeTip strong {
+  font-weight: 600;
+}
+
+.mapLink {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--teal);
+  text-underline-offset: 4px;
+}
+
+.dayMoves {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 28px 24px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.pair > :only-child {
+  grid-column: 1 / -1;
+}
+
+.block {
+  padding: 24px 28px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.blockTitle {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.stayName {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.stayPrice {
+  color: var(--teal);
+}
+
+.costRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 6px 0;
+}
+
+.costRow dd {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.costBar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ground);
+}
+
+.costBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8db5b4;
+}
+
+.costRow--total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 1.15rem;
+}
+
+.costRow--total dd {
+  font-weight: 600;
+}
+
+.verdict {
+  margin-top: 8px;
+  color: var(--teal);
+}
+
+.note {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.tips {
+  margin-top: 36px;
+  padding: 0 28px;
+}
+
+.tipGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+.tipGroups h4 {
+  font-weight: 500;
+  color: var(--teal);
+}
+
+.tipGroups ul {
+  padding-inline-start: 18px;
+}
+
+.tipGroups li {
+  margin-top: 4px;
+}
+
+.sources {
+  margin-top: 32px;
+  padding: 0 28px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sources h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.sources ul {
+  padding-inline-start: 18px;
+}
+
+.sources a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+
+.printButton {
+  margin-top: 14px;
+}
+
+.printedDays {
+  display: none;
+}
+
+/* Technical log */
+
+.log {
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.log summary {
+  width: fit-content;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.logBody {
+  max-height: 220px;
+  overflow: auto;
+  padding: 12px 16px;
+  background: var(--mist);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 14px 48px;
+  }
+
+  .form {
+    padding: 18px;
+    gap: 14px 10px;
+  }
+
+  .field {
+    font-size: 0.875rem;
+    align-content: end;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  .dayNav {
+    padding-inline: 8px;
+  }
+
+  .dayPlan {
+    padding: 22px 18px 4px;
+  }
+
+  .dayMoves {
+    padding: 0 18px 20px;
+  }
+
+  .block {
+    padding: 20px 18px;
+  }
+
+  .tips,
+  .sources {
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Paper and PDF: the plan alone, with every day in full. */
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .top,
+  .form,
+  .error,
+  .days,
+  .log,
+  .printButton {
+    display: none;
+  }
+
+  .result {
+    margin-top: 0;
+  }
+
+  .printedDays {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .printedDays h3 {
+    margin: 16px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    break-after: avoid;
+  }
+
+  .printedDays section {
+    break-inside: avoid;
+  }
+
+  .place {
+    padding-bottom: 18px;
+    break-inside: avoid;
+  }
+
+  .place::before,
+  .place::after,
+  .warning,
+  .notice,
+  .placeTip,
+  .costBar,
+  .costBar span {
+    print-color-adjust: exact;
+  }
+
+  .block,
+  .tips,
+  .sources {
+    padding-inline: 0;
+    break-inside: avoid;
+  }
+}

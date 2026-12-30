@@ -1,0 +1,67 @@
+:root {
+  --ground: #edf3f2;
+  --surface: #ffffff;
+  --ink: #223a40;
+  --muted: #566d72;
+  --line: #cfdddb;
+  --teal: #2c6a6b;
+  --teal-dark: #235657;
+  --mist: #dbe9ea;
+  --sand: #f3eddc;
+  --sand-ink: #5d5233;
+  --alert: #f6e4df;
+  --alert-ink: #7c3a2d;
+
+  font-family: "Rubik", system-ui, "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ground);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media print {
+  :root {
+    --ground: #ffffff;
+    font-size: 81.25%;
+  }
+}
